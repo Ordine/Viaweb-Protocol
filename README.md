@@ -227,6 +227,20 @@ docs/                  Guia de comandos da CLI
 tests/                 Testes automatizados
 ```
 
+## GitHub Topics
+
+Os tópicos abaixo ajudam a localizar o projeto por produto, equipamento,
+tecnologia e área de aplicação. No GitHub, os termos foram normalizados para
+minúsculas e hífens:
+
+- **Ecossistema VIAWEB:** `viaweb`, `viaweb-protocol`, `viawebservice`,
+  `viaweb-direct`, `viaweb-cloud`, `viaweb-mobile`, `viaweb-studio`,
+  `viaweb-smart`, `viaweb-comunicacao`, `viaweb-conexao`;
+- **Equipamentos:** `modulo-ip-mini`, `vw16z`, `vw8z`, `central-de-alarme`;
+- **Aplicação e tecnologia:** `seguranca-eletronica`,
+  `monitoramento-de-alarmes`, `automacao-residencial`, `comunicacao-ip`,
+  `aes-cbc`, `python`.
+
 ## Star History
 
 Acompanhe a evolução de estrelas do projeto:
