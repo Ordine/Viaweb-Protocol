@@ -27,10 +27,10 @@ CLI chamada **pyViaweb** para consultar e operar instalações autorizadas.
 
 Requer Python 3.10 ou superior.
 
-Instale diretamente do GitHub:
+Instale a versão publicada no PyPI:
 
 ```powershell
-python -m pip install "git+https://github.com/Ordine/Viaweb-Protocol.git"
+python -m pip install viaweb-protocol
 ```
 
 As dependências (`cryptography` e `requests`) são instaladas
