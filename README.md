@@ -3,7 +3,6 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/Ordine/Viaweb-Protocol?logo=github&style=flat-square)](https://github.com/Ordine/Viaweb-Protocol/stargazers)
-[![Latest tag](https://img.shields.io/github/v/tag/Ordine/Viaweb-Protocol?sort=semver&style=flat-square)](https://github.com/Ordine/Viaweb-Protocol/tags)
 [![PyPI version](https://img.shields.io/pypi/v/viaweb-protocol?style=flat-square)](https://pypi.org/project/viaweb-protocol/)
 
 Implementação independente, em Python, do protocolo de comunicação utilizado
