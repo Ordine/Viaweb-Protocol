@@ -4,6 +4,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/Ordine/Viaweb-Protocol?logo=github&style=flat-square)](https://github.com/Ordine/Viaweb-Protocol/stargazers)
 [![Latest tag](https://img.shields.io/github/v/tag/Ordine/Viaweb-Protocol?sort=semver&style=flat-square)](https://github.com/Ordine/Viaweb-Protocol/tags)
+[![PyPI version](https://img.shields.io/pypi/v/viaweb-protocol?style=flat-square)](https://pypi.org/project/viaweb-protocol/)
 
 Implementação independente, em Python, do protocolo de comunicação utilizado
 pelos sistemas VIAWEB. O projeto oferece uma biblioteca para integração e uma
@@ -27,7 +28,7 @@ CLI chamada **pyViaweb** para consultar e operar instalações autorizadas.
 
 Requer Python 3.10 ou superior.
 
-Instale a versão publicada no PyPI:
+Instale a versão publicada no [PyPI](https://pypi.org/project/viaweb-protocol/):
 
 ```powershell
 python -m pip install viaweb-protocol
@@ -64,7 +65,8 @@ em `pyproject.toml`.
 Antes da primeira publicação automática, configure uma única vez o **Trusted
 Publisher** no PyPI:
 
-1. Acesse o projeto `viaweb-protocol` no PyPI e abra
+1. Acesse o projeto [`viaweb-protocol`](https://pypi.org/project/viaweb-protocol/)
+   no PyPI e abra
    **Manage → Publishing**;
 2. Adicione um publisher do tipo **GitHub**;
 3. Informe o proprietário `Ordine`;
