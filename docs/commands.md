@@ -6,6 +6,11 @@ Instale o pacote antes de executar os exemplos:
 python -m pip install .
 ```
 
+> [!TIP]
+> **Dica:** para uma primeira consulta, use `resources`. Esse comando valida a
+> comunicação e mostra os limites da instalação, como a quantidade de zonas e
+> partições.
+
 Todos os exemplos usam valores fictícios. Substitua `SERIAL`, `CHAVE_AES`,
 `HOST` e os tokens pelos dados da instalação autorizada. Não salve credenciais
 reais no repositório.
@@ -159,3 +164,7 @@ pyViaweb --transport bridge `
 
 Não publique `CHAVE_AES`, `SENHA`, `TOKEN_FCM` ou `TOKEN_USER`. Use variáveis de
 ambiente ou um arquivo local ignorado pelo Git.
+
+> [!TIP]
+> **Dica:** mantenha as credenciais fora do histórico do Git. Se uma chave ou
+> token for exposto, revogue-o e gere uma nova credencial antes de continuar.

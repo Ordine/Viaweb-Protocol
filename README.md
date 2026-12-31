@@ -1,5 +1,10 @@
 # Viaweb Protocol
 
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/Ordine/Viaweb-Protocol?style=flat-square)](https://github.com/Ordine/Viaweb-Protocol/stargazers)
+[![Latest release](https://img.shields.io/github/v/release/Ordine/Viaweb-Protocol?include_prereleases&style=flat-square)](https://github.com/Ordine/Viaweb-Protocol/releases)
+
 Implementação independente, em Python, do protocolo de comunicação utilizado
 pelos sistemas VIAWEB. O projeto oferece uma biblioteca para integração e uma
 CLI chamada **pyViaweb** para consultar e operar instalações autorizadas.
@@ -18,32 +23,30 @@ CLI chamada **pyViaweb** para consultar e operar instalações autorizadas.
 - armamento, desarmamento e verificação de senha;
 - biblioteca Python e CLI documentada.
 
-## Instalação do pacote
+## Instalação
 
 Requer Python 3.10 ou superior.
 
-### Instalação para uso
+Instale diretamente do GitHub:
+
+```powershell
+python -m pip install "git+https://github.com/Ordine/Viaweb-Protocol.git"
+```
+
+As dependências (`cryptography` e `requests`) são instaladas
+automaticamente. Para trabalhar no código-fonte, clone o repositório e instale
+em modo editável:
 
 ```powershell
 git clone https://github.com/Ordine/Viaweb-Protocol.git
 cd Viaweb-Protocol
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install .
-```
-
-### Instalação para desenvolvimento
-
-Use `-e` para que alterações no código sejam refletidas imediatamente:
-
-```powershell
 python -m pip install -e .
 ```
 
-As dependências (`cryptography` e `requests`) são instaladas
-automaticamente pelo `pyproject.toml`. O arquivo `requirements.txt` também está
-disponível para ambientes que usam instalações por requisitos.
+> [!TIP]
+> **Dica:** depois da instalação, execute `pyViaweb --help` para ver todos os
+> comandos disponíveis. Se o executável não estiver no `PATH`, use
+> `python -m pyViaweb --help`.
 
 Execute os testes:
 
@@ -111,6 +114,11 @@ with ViawebClient(config) as client:
 O exemplo executável em [`examples/basic_usage.py`](examples/basic_usage.py)
 mostra como serializar os resultados em JSON e consultar todas essas
 informações.
+
+> [!TIP]
+> **Dica:** comece a integração consultando `resources()`. A resposta informa
+> quantas zonas e partições existem e ajuda a definir os parâmetros das
+> consultas seguintes.
 
 ### Configurações de transporte
 
@@ -200,6 +208,10 @@ central com o serviço VIAWEB.
 O projeto não cria nem contorna autenticação social. Para obter acesso Cloud,
 use o fluxo oficial de cadastro e autenticação do aplicativo.
 
+> [!WARNING]
+> Nunca publique chaves AES, senhas ou tokens Cloud. Use variáveis de ambiente
+> ou arquivos locais ignorados pelo Git.
+
 ## Estrutura do projeto
 
 ```text
@@ -209,6 +221,12 @@ examples/              Exemplos de uso da biblioteca
 docs/                  Guia de comandos da CLI
 tests/                 Testes automatizados
 ```
+
+## Star History
+
+Acompanhe a evolução de estrelas do projeto:
+
+[![Star History Chart](https://api.star-history.com/svg?repos=Ordine/Viaweb-Protocol&type=Date)](https://star-history.com/#Ordine/Viaweb-Protocol&Date)
 
 ## Licença
 
