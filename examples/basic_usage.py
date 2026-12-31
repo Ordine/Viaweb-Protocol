@@ -12,7 +12,7 @@ Exemplo via Cloud:
 
 O exemplo demonstra as operações de consulta mais comuns:
 resources(), list_partitions(), list_zones(), partition_status(),
-zone_status(), status() e recent_events().
+zone_status(), status() (status geral) e recent_events().
 """
 
 from __future__ import annotations
@@ -65,7 +65,7 @@ def main() -> int:
             )
             zone_status = client.zone_status(first=1, count=resources.zones)
             events = client.recent_events(limit=args.events)
-            status = client.status(resources)
+            general_status = client.status(resources)
             result = {
                 "resources": resources.__dict__,
                 "partitions": partitions,
@@ -75,7 +75,7 @@ def main() -> int:
                 ],
                 "zone_status": [zone.__dict__ for zone in zone_status],
                 "events": [event.to_dict() for event in events],
-                "status": status.to_dict(),
+                "general_status": general_status.to_dict(),
             }
             print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
         # O bloco with chama close(), mesmo se uma consulta lançar erro.

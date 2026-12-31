@@ -68,25 +68,30 @@ pyViaweb --transport udp --serial SERIAL --key CHAVE_AES --host HOST `
   partition-status --first 1 --count 8
 ```
 
-## Status das zonas
+## Status das zonas (`zone-status`)
 
-Consulta zonas abertas, disparadas, inibidas, em temporização e com flags de
-falha ou bateria baixa.
+Consulta **somente** as zonas do alarme: abertas, disparadas, inibidas, em
+temporização e com flags de falha ou bateria baixa. Funciona de forma
+equivalente a `partition-status`, mas para zonas.
 
 ```powershell
 pyViaweb --transport udp --serial SERIAL --key CHAVE_AES --host HOST `
   zone-status --first 1 --count 16
 ```
 
-## Status completo
+## Status geral do equipamento (`status`)
 
-Executa a consulta de recursos e combina o status de todas as partições e
-zonas em uma única resposta JSON.
+Consulta o status geral do equipamento em uma única resposta JSON. O resultado
+inclui os recursos e periféricos anunciados, o status de todas as partições e o
+status de todas as zonas.
 
 ```powershell
 pyViaweb --transport udp --serial SERIAL --key CHAVE_AES --host HOST `
   status
 ```
+
+Use `zone-status` quando precisar somente das zonas; use `status` quando
+precisar do panorama completo do equipamento.
 
 ## Eventos locais
 

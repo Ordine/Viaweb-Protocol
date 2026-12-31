@@ -33,6 +33,13 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="pyViaweb",
         description="pyViaweb - Viaweb Protocol 1.0",
+        epilog=(
+            "Comandos de status:\n"
+            "  status       status geral do equipamento, com recursos/periféricos,\n"
+            "               partições e zonas.\n"
+            "  zone-status  status somente das zonas do alarme."
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("--serial", required=True, help="serial da instalação, por exemplo 12345678")
     parser.add_argument("--key", help="chave AES da instalação em hexadecimal")
@@ -113,6 +120,7 @@ def main() -> int:
             )
         ) as client:
             if args.command == "status":
+                # Status geral: inclui recursos/periféricos, partições e zonas.
                 result = client.status().to_dict()
             elif args.command == "resources":
                 result = client.resources().__dict__
@@ -126,6 +134,7 @@ def main() -> int:
                     for item in client.partition_status(args.first, args.count)
                 ]
             elif args.command == "zone-status":
+                # Consulta específica das zonas, equivalente a partition-status.
                 result = [
                     item.__dict__ for item in client.zone_status(args.first, args.count)
                 ]

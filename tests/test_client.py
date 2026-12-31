@@ -1,6 +1,11 @@
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest.mock import MagicMock, patch
 
+from pyViaweb.cli import main as cli_main
 from viaweb_protocol._protocol import (
+    AlarmStatus,
     DataField,
     PartitionStatus,
     ProtocolError,
@@ -132,6 +137,56 @@ class ViawebClientTests(unittest.TestCase):
     def test_bad_field_is_rejected(self):
         with self.assertRaises(ProtocolError):
             parse_fields(bytes.fromhex("0532"))
+
+
+class ViawebCliTests(unittest.TestCase):
+    def _run_cli(self, command, client):
+        output = StringIO()
+        argv = [
+            "pyViaweb",
+            "--serial",
+            "12345678",
+            "--key",
+            "00112233445566778899AABBCCDDEEFF",
+            "--host",
+            "127.0.0.1",
+            command,
+        ]
+        with patch("pyViaweb.cli.ViawebClient", return_value=client):
+            with patch("sys.argv", argv), redirect_stdout(output):
+                result = cli_main()
+        return result, output.getvalue()
+
+    def test_status_returns_general_equipment_status(self):
+        client = MagicMock()
+        client.__enter__.return_value = client
+        client.status.return_value = AlarmStatus(
+            ResourceInfo(1, 10, 32, 2, 4, 1),
+            [PartitionStatus(1, True, False)],
+            [ZoneStatus(1, False, False, False, False, False, False)],
+        )
+
+        result, output = self._run_cli("status", client)
+
+        self.assertEqual(result, 0)
+        client.status.assert_called_once_with()
+        self.assertIn('"resources"', output)
+        self.assertIn('"partitions"', output)
+        self.assertIn('"zones"', output)
+
+    def test_zone_status_returns_only_zone_status(self):
+        client = MagicMock()
+        client.__enter__.return_value = client
+        client.zone_status.return_value = [
+            ZoneStatus(1, True, False, False, False, False, False)
+        ]
+
+        result, output = self._run_cli("zone-status", client)
+
+        self.assertEqual(result, 0)
+        client.zone_status.assert_called_once_with(1, None)
+        self.assertIn('"zone": 1', output)
+        self.assertNotIn('"partitions"', output)
 
 
 if __name__ == "__main__":

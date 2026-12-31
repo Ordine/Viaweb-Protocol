@@ -146,7 +146,7 @@ class PartitionStatus:
 
 @dataclass(frozen=True)
 class ResourceInfo:
-    """Quantidades anunciadas pelo equipamento no serviço ``0x20``."""
+    """Recursos e periféricos anunciados pelo equipamento no serviço ``0x20``."""
 
     peripheral: int
     users: int
@@ -169,6 +169,8 @@ class ZoneStatus:
 
 @dataclass
 class AlarmStatus:
+    """Status geral do equipamento, incluindo recursos, partições e zonas."""
+
     resources: ResourceInfo
     partitions: list[PartitionStatus]
     zones: list[ZoneStatus]
@@ -816,7 +818,7 @@ class ViawebClient:
         return self.zone_status(first, count)
 
     def status(self, resources: Optional[ResourceInfo] = None) -> AlarmStatus:
-        """Consulta recursos e o status completo de partições e zonas."""
+        """Consulta o status geral: periféricos, partições e zonas."""
 
         resources = resources or self.resources()
         partitions = (

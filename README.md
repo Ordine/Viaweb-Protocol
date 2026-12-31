@@ -76,8 +76,8 @@ o módulo da biblioteca chama-se `viaweb_protocol` e o executável chama-se
 | `partitions` | Lista as partições disponíveis |
 | `zones` | Lista as zonas disponíveis |
 | `partition-status` | Consulta o estado armado/disparado das partições |
-| `zone-status` | Consulta zonas abertas, disparadas e flags auxiliares |
-| `status` | Combina recursos, status de partições e status de zonas |
+| `status` | Consulta o status geral: recursos/periféricos, partições e zonas |
+| `zone-status` | Consulta somente zonas abertas, disparadas e flags auxiliares |
 | `events` | Consulta eventos do buffer local do equipamento |
 | `cloud-events` | Consulta eventos armazenados no VIAWEB Cloud |
 | `verify-password` | Verifica a senha e retorna o usuário reconhecido |
@@ -108,7 +108,7 @@ with ViawebClient(config) as client:
     partition_status = client.partition_status()
     zone_status = client.zone_status(first=1, count=resources.zones)
     events = client.recent_events(limit=10)
-    complete_status = client.status(resources)
+    general_status = client.status(resources)
 ```
 
 O exemplo executável em [`examples/basic_usage.py`](examples/basic_usage.py)
@@ -119,6 +119,11 @@ informações.
 > **Dica:** comece a integração consultando `resources()`. A resposta informa
 > quantas zonas e partições existem e ajuda a definir os parâmetros das
 > consultas seguintes.
+
+`client.status()` executa o status geral do equipamento e retorna um
+`AlarmStatus` com `resources`, `partitions` e `zones`. Para consultar somente
+as zonas, use `client.zone_status()`; para somente as partições, use
+`client.partition_status()`.
 
 ### Configurações de transporte
 
