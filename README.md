@@ -1,0 +1,218 @@
+# Viaweb Protocol
+
+Implementação independente, em Python, do protocolo de comunicação utilizado
+pelos sistemas VIAWEB. O projeto oferece uma biblioteca para integração e uma
+CLI chamada **pyViaweb** para consultar e operar instalações autorizadas.
+
+> Este projeto não é oficial nem afiliado à VIAWEB. Use-o somente em centrais e
+> módulos que você administra ou para os quais possui autorização.
+
+## Recursos
+
+- Direct UDP com autenticação `AuthNum` e AES-CBC;
+- Bridge HTTPS para encaminhamento de pacotes Direct;
+- Cloud HTTPS;
+- consulta de recursos, partições e zonas;
+- status de partições e zonas;
+- eventos locais e eventos Cloud;
+- armamento, desarmamento e verificação de senha;
+- biblioteca Python e CLI documentada.
+
+## Instalação do pacote
+
+Requer Python 3.10 ou superior.
+
+### Instalação para uso
+
+```powershell
+git clone https://github.com/Ordine/Viaweb-Protocol.git
+cd Viaweb-Protocol
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install .
+```
+
+### Instalação para desenvolvimento
+
+Use `-e` para que alterações no código sejam refletidas imediatamente:
+
+```powershell
+python -m pip install -e .
+```
+
+As dependências (`cryptography` e `requests`) são instaladas
+automaticamente pelo `pyproject.toml`. O arquivo `requirements.txt` também está
+disponível para ambientes que usam instalações por requisitos.
+
+Execute os testes:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+## CLI pyViaweb
+
+Após instalar o pacote, há duas formas equivalentes de executar a CLI:
+
+```powershell
+pyViaweb --help
+python -m pyViaweb --help
+```
+
+O comando `python -m pyViaweb` funciona porque o pacote instalado contém o
+módulo `pyViaweb.__main__`. A distribuição Python chama-se `viaweb-protocol`,
+o módulo da biblioteca chama-se `viaweb_protocol` e o executável chama-se
+`pyViaweb`.
+
+### Comandos disponíveis
+
+| Comando | Função |
+|---|---|
+| `resources` | Descobre quantidades de usuários, zonas, partições, PGMs e sirenes |
+| `partitions` | Lista as partições disponíveis |
+| `zones` | Lista as zonas disponíveis |
+| `partition-status` | Consulta o estado armado/disparado das partições |
+| `zone-status` | Consulta zonas abertas, disparadas e flags auxiliares |
+| `status` | Combina recursos, status de partições e status de zonas |
+| `events` | Consulta eventos do buffer local do equipamento |
+| `cloud-events` | Consulta eventos armazenados no VIAWEB Cloud |
+| `verify-password` | Verifica a senha e retorna o usuário reconhecido |
+| `arm` | Arma uma ou mais partições |
+| `disarm` | Desarma uma ou mais partições |
+
+Exemplos completos, incluindo descrição dos argumentos, estão em
+[`docs/commands.md`](docs/commands.md).
+
+## Uso da biblioteca Python
+
+Importe a biblioteca pelo módulo `viaweb_protocol`:
+
+```python
+from viaweb_protocol import ViawebClient, ViawebConfig
+
+config = ViawebConfig(
+    serial="12345678",
+    key="00112233445566778899AABBCCDDEEFF",
+    host="192.168.1.50",
+    transport="udp",
+)
+
+with ViawebClient(config) as client:
+    resources = client.resources()
+    partitions = client.list_partitions()
+    zones = client.list_zones()
+    partition_status = client.partition_status()
+    zone_status = client.zone_status(first=1, count=resources.zones)
+    events = client.recent_events(limit=10)
+    complete_status = client.status(resources)
+```
+
+O exemplo executável em [`examples/basic_usage.py`](examples/basic_usage.py)
+mostra como serializar os resultados em JSON e consultar todas essas
+informações.
+
+### Configurações de transporte
+
+#### UDP local
+
+```python
+config = ViawebConfig(
+    serial="SERIAL",
+    key="CHAVE_AES",
+    host="IP_DO_MODULO",
+    transport="udp",
+)
+```
+
+#### Bridge
+
+```python
+config = ViawebConfig(
+    serial="SERIAL",
+    key="CHAVE_AES",
+    host="DNS_DO_ALARME",
+    transport="bridge",
+)
+```
+
+#### Cloud
+
+```python
+config = ViawebConfig(
+    serial="SERIAL",
+    installation="IDENTIFICADOR_CLOUD",
+    token_fcm="TOKEN_FCM",
+    social_payload={"tokenUser": "TOKEN_USER"},
+    transport="cloud",
+)
+```
+
+`token-fcm` e `token-user` pertencem à sessão autorizada do aplicativo. Não
+publique tokens, chaves AES ou senhas no código-fonte.
+
+## Protocolo implementado
+
+### Direct UDP
+
+- Porta padrão: UDP `1733`;
+- cabeçalho: tipo, versão `0x0101`, serial de 8 bytes e `AuthNum` de 3 bytes;
+- criptografia: AES-128-CBC sem padding PKCS#7;
+- IV fixo:
+
+```text
+3dc5e89ab75fcade1aaa6a4102b1ac4b
+```
+
+Serviços principais:
+
+| Serviço | Função |
+|---:|---|
+| `0x20` | recursos |
+| `0x30` | status de zonas |
+| `0x32` | status de partições |
+| `0x0D` | eventos locais |
+| `0x06` | execução de comandos |
+
+Subcomandos de execução:
+
+| Subcomando | Função |
+|---:|---|
+| `0x09` | verificar senha |
+| `0x10` | armar partições |
+| `0x20` | desarmar partições |
+| `0x11` | inibir zonas |
+
+### Bridge e Cloud
+
+Bridge encaminha pacotes Direct criptografados por HTTPS até o DNS do
+equipamento. Cloud usa a instalação cadastrada e a conexão mantida pela
+central com o serviço VIAWEB.
+
+## Dados necessários
+
+- **Serial:** etiqueta do equipamento ou configuração autorizada;
+- **Chave AES Direct:** função 570 da instalação;
+- **Host UDP:** IP do módulo na rede local;
+- **Instalação Cloud:** identificador retornado pelo serviço Cloud;
+- **Tokens Cloud:** sessão autenticada do aplicativo autorizado.
+
+O projeto não cria nem contorna autenticação social. Para obter acesso Cloud,
+use o fluxo oficial de cadastro e autenticação do aplicativo.
+
+## Estrutura do projeto
+
+```text
+src/viaweb_protocol/   Biblioteca Python e arquivo viaweb-protocol.py
+src/pyViaweb/          CLI e entrada python -m pyViaweb
+examples/              Exemplos de uso da biblioteca
+docs/                  Guia de comandos da CLI
+tests/                 Testes automatizados
+```
+
+## Licença
+
+Copyright 2026 Eduardo Ordine.
+
+Distribuído sob a [Apache License 2.0](LICENSE). Consulte também o arquivo
+[`NOTICE`](NOTICE).
