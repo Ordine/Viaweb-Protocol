@@ -54,6 +54,40 @@ Execute os testes:
 python -m unittest discover -s tests -v
 ```
 
+## Publicação no PyPI
+
+O workflow [`publish-pypi.yml`](.github/workflows/publish-pypi.yml) publica
+automaticamente no PyPI quando uma nova tag de versão é enviada ao GitHub. A
+tag deve seguir o formato `vMAJOR.MINOR.PATCH` e corresponder à versão definida
+em `pyproject.toml`.
+
+Antes da primeira publicação automática, configure uma única vez o **Trusted
+Publisher** no PyPI:
+
+1. Acesse o projeto `viaweb-protocol` no PyPI e abra
+   **Manage → Publishing**;
+2. Adicione um publisher do tipo **GitHub**;
+3. Informe o proprietário `Ordine`;
+4. Informe o repositório `Viaweb-Protocol`;
+5. Informe o workflow `publish-pypi.yml`;
+6. Informe o ambiente `pypi`.
+
+Depois, para publicar uma nova versão:
+
+```powershell
+# Atualize version em pyproject.toml, por exemplo para 1.0.1
+python -m unittest discover -s tests -v
+git add pyproject.toml
+git commit -m "Release 1.0.1"
+git push origin main
+git tag -a v1.0.1 -m "Release 1.0.1"
+git push origin v1.0.1
+```
+
+O GitHub Actions executará os testes, validará a versão, criará o wheel e o
+source distribution e fará a publicação usando OIDC, sem armazenar token do
+PyPI no repositório.
+
 ## CLI pyViaweb
 
 Após instalar o pacote, há duas formas equivalentes de executar a CLI:
